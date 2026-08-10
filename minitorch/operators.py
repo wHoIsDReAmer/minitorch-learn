@@ -83,11 +83,11 @@ def sigmoid(x: float) -> float:
 
     큰 음수에서 overflow를 방지하도록 x의 부호로 분기하세요.
     """
-
     if x >= 0:
         return 1 / (1 + exp(-x))
     else:
         return exp(x) / (1 + exp(x))
+
 
 def relu(x: float) -> float:
     """ReLU: max(0, x)"""
@@ -116,7 +116,8 @@ def inv(x: float) -> float:
 
 def inv_back(x: float, d: float) -> float:
     """inv의 역전파: d * (-1 / x^2)"""
-    return d * (-1 / pow(x,2))
+    return d * (-1 / pow(x, 2))
+
 
 def relu_back(x: float, d: float) -> float:
     """ReLU의 역전파: x > 0 이면 d, 아니면 0"""
@@ -139,4 +140,44 @@ def relu_back(x: float, d: float) -> float:
 # - prod: take the product of lists
 
 
-# TODO: Implement for Task 0.3.
+def map(fn: Callable[[float], float]) -> Callable[[Iterable[float]], Iterable[float]]:
+    """리스트의 각 원소에 fn을 적용하는 함수를 반환"""
+    raise NotImplementedError("Hell nah")
+
+
+def zipWith(
+    fn: Callable[[float, float], float],
+) -> Callable[[Iterable[float], Iterable[float]], Iterable[float]]:
+    """두 리스트의 대응하는 원소에 fn을 적용하는 함수를 반환"""
+    raise NotImplementedError("Hell nah")
+
+
+def reduce(
+    fn: Callable[[float, float], float], start: float
+) -> Callable[[Iterable[float]], float]:
+    """리스트를 하나의 값으로 축약하는 함수를 반환"""
+    raise NotImplementedError("Hell nah")
+
+
+def negList(ls: Iterable[float]) -> Iterable[float]:
+    """리스트의 모든 원소를 부정"""
+    raise NotImplementedError("Hell nah")
+
+
+def addLists(ls1: Iterable[float], ls2: Iterable[float]) -> Iterable[float]:
+    """두 리스트의 원소별 덧셈"""
+    raise NotImplementedError("Hell nah")
+
+
+def sum(ls: Iterable[float]) -> float:
+    """리스트 합계"""
+    raise NotImplementedError("Hell nah")
+
+
+def prod(ls: Iterable[float]) -> float:
+    """리스트의 곱
+
+    Module 2 에서 tensor_data.py 가 shape 로부터 텐서 크기를 구할 때 사용한다.
+        self.size = int(prod(shape))
+    """
+    raise NotImplementedError("Need to implement for Task 0.3")
