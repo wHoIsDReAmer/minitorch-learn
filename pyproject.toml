@@ -36,6 +36,9 @@ dev = [
     "pytest==8.3.2",
     "pytest-env",
     "pre-commit==2.20.0",
+    # versions pinned to match .pre-commit-config.yaml
+    "ruff==0.6.1",
+    "pyright==1.1.376",
 ]
 
 [tool.pyright]
